@@ -1,0 +1,3 @@
+Righto, i think it is time for a switch of paces here. Henceforth i'll try to embrace vibe coding a bit better, and try to do things orally. I trust that the transcribtion software, voxstral i believe, is more than adequate for the task at hand. 
+
+First of all some instructions, leave nothing to ambiguity or randomness unless explicitly stated, ask questions BEFORE coding is done, when there are uncertanties, and grill me a bit afterward as well to make sure that i understand the scope of what has been done. 
