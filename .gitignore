@@ -34,3 +34,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# blender — generated output (bpy scripts in assets/blender/scripts/ are the source of truth)
+*.blend
+*.blend1
+assets/blender/export/

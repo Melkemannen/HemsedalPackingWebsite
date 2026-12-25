@@ -8,7 +8,17 @@
 
 Two goals: (1) learn 3D web development, (2) make sure trip-mates pack properly. The site is a 3D winter landscape of Hemsedal, Norway, with a packing checklist layered on top. The landscape is the brand; the checklist is the utility.
 
-**Current phase:** Phase 1 — Landscape MVP (terrain and landmarks authored in Blender, exported as glTF, loaded into the browser; sky shader + fog + free-fly camera working).
+**Current phase:** Phase 1 — Landscape MVP (terrain AI-authored via `bpy` scripts → glTF, first export built 2026-12-25; landmarks/props pending; sky shader + fog + free-fly camera in place).
+
+---
+
+## Current State (verified 2026-12-25, branch `8-actual-scenery-and-such`)
+
+- ✅ Next.js app scaffold, sky shader, fog, free-fly camera, `worldMap.ts`, `cameraPositions.ts` — present and in sync with the world map
+- ✅ `assets/blender/README.md` — pipeline doc with all decisions recorded; `npm run build:scene` wired; `terrain.py` (M1) written and building, `landmarks.py`/`props.py` pending (M2/M3)
+- ✅ `hemsedal-landscape.blend` + `public/models/hemsedal-landscape.glb` — generated 2026-12-25 by `npm run build:scene` (M1 terrain + lake ice, ~80k tris, 340 KB optimized)
+- ❌ Color grading shader — planned (Phase 1 plan, step 9), not built
+- ✅ Blender 5.3.1 installed at `/Applications/Blender.app` (verified 2026-12-25)
 
 ---
 
@@ -24,7 +34,7 @@ Two goals: (1) learn 3D web development, (2) make sure trip-mates pack properly.
 | State | Zustand (installed, not yet used) |
 | Styling | CSS custom properties (design tokens) + CSS Modules — **no Tailwind** |
 | Lint / format | ESLint (flat config, core-web-vitals + TS) + Prettier |
-| Terrain | Authored in Blender (sculpted landscape), exported as glTF with baked vertex colors |
+| Terrain | AI-authored via Blender Python (bpy) scripts, exported as glTF with baked vertex colors |
 | Assets | Blender → glTF 2.0 (.glb) → gltf-transform (Draco/KTX2) |
 
 ---
@@ -35,10 +45,11 @@ Two goals: (1) learn 3D web development, (2) make sure trip-mates pack properly.
 HemsedalPackingWebsite/
 ├── AGENTS.md                    # This file
 ├── README.md                    # Project vision + art direction decision points
-├── .cursorrules                 # Cursor IDE rules
 ├── assets/
 │   └── blender/
-│       └── hemsedal-landscape.blend  # The Blender scene (source of truth for geometry)
+│       ├── README.md                 # AI Blender pipeline — the operating manual
+│       ├── scripts/                  # bpy scripts — SOURCE OF TRUTH for geometry (versioned)
+│       └── hemsedal-landscape.blend  # Generated output — gitignored, never hand-edit
 ├── Plans/                       # Phase-by-phase implementation plans
 │   ├── README.md                # Plan navigation guide
 │   ├── 0 - planWebsiteHemsedal.md       # Master plan (architecture, stack, roadmap)
@@ -54,12 +65,12 @@ HemsedalPackingWebsite/
     ├── eslint.config.mjs
     ├── public/
     │   └── models/
-    │       └── hemsedal-landscape.glb  # Optimized Blender export
+    │       └── hemsedal-landscape.glb  # Generated glTF export (git-tracked for deploys)
     └── src/
         ├── app/                 # App Router (layout.tsx, page.tsx, globals.css)
         ├── components/          # React components (World, Scene, Sky, etc.)
         ├── lib/
-        │   ├── shaders/         # GLSL shaders (sky + grading only — no terrain shader)
+        │   ├── shaders/         # GLSL shaders (sky only so far — grading planned, no terrain shader)
         │   ├── worldMap.ts      # World coordinates, zones, landmark references
         │   └── cameraPositions.ts # Saved hero camera shots
         └── styles/
@@ -78,8 +89,8 @@ HemsedalPackingWebsite/
 
 ### React / R3F
 - All 3D components are client components (`"use client"`).
-- Shaders live in `src/lib/shaders/*.ts` as exported template strings. Only **sky** and **grading** shaders exist — terrain is a Blender-authored mesh, not a shader.
-- The **Blender scene** (`assets/blender/hemsedal-landscape.blend`) is the source of truth for all geometry. Export → optimize → load via `useGLTF` in `World.tsx`.
+- Shaders live in `src/lib/shaders/*.ts` as exported template strings. Only **sky** shaders exist so far (**grading** is planned, not built) — terrain is a Blender-authored mesh, not a shader.
+- The **bpy scripts** (`assets/blender/scripts/`) are the source of truth for all geometry — they generate the `.blend` headlessly. Export → optimize → load via `useGLTF` in `World.tsx`. Full procedure: `assets/blender/README.md`.
 - Leva `useControls` is used for tunable visual parameters (sky colors, fog, grading). Never hardcode a value that should be tunable.
 - The `<Canvas>` is mounted once in `Scene.tsx`, fixed full-screen behind DOM content (`.canvas-container`).
 - DOM content scrolls over the canvas (`.content-layer`).
@@ -93,10 +104,10 @@ HemsedalPackingWebsite/
 - Component-scoped styles go in CSS Modules colocated with the component (e.g., `Hero.module.css`).
 
 ### Shaders (GLSL)
-- Only **sky** and **grading** shaders exist. Terrain is a Blender-authored mesh with baked vertex colors — no terrain shader.
+- Only **sky** shaders exist so far; **grading** is planned (Phase 1 plan, step 9) but not built. Terrain is a Blender-authored mesh with baked vertex colors — no terrain shader.
 - Sky shader: gradient dome + sun glow. Grading shader: exposure, contrast, split-toning, vignette (the "film look").
 - All palette colors come from CSS custom properties (read via `getComputedStyle` at init, exposed in Leva).
-- When the palette changes in `tokens.css`, repaint vertex colors in Blender and re-export the glTF.
+- When the palette changes in `tokens.css`, update the vertex colors in the `bpy` scripts and re-run the pipeline.
 
 ### Prettier
 - Config in `websitehemsedal/.prettierrc`: semi-colons, double quotes, 2-space indent, 80 char width, trailing commas (es5).
@@ -126,13 +137,14 @@ npm run format:check # Prettier check
 
 ### The Blender → Browser Loop (Phase 1 heart)
 
-1. Open `assets/blender/hemsedal-landscape.blend`
-2. Sculpt terrain, place landmarks, paint vertex colors
-3. Export glTF → optimize with gltf-transform → save to `public/models/`
-4. `npm run dev` → see the result in the browser
-5. Tune sky, fog, and grading in the Leva panel
-6. **Update `Plans/03 - world-map.md`** if you moved anything
-7. Repeat
+Geometry is AI-authored — the full procedure lives in `assets/blender/README.md`.
+
+1. Write/edit a `bpy` script in `assets/blender/scripts/`
+2. `npm run build:scene` (from `websitehemsedal/`) — headless Blender regenerates the `.blend` + raw `.glb`, then gltf-transform optimizes into `public/models/`
+3. `npm run dev` → see the result in the browser
+4. Tune sky, fog, and grading in the Leva panel
+5. **Update `Plans/03 - world-map.md`** if you moved anything
+6. Repeat
 
 ### Free-Fly Camera (dev only)
 
@@ -155,8 +167,8 @@ The project has 11 explicit art-direction decision points. Each maps to a specif
 | # | Decision | Where |
 |---|---|---|
 | 🎨 A | **Palette** (5–7 core colors) | `src/styles/tokens.css` + shader uniforms |
-| 🎨 B | **Terrain character** (peaks vs. hills) | Blender sculpt → `assets/blender/hemsedal-landscape.blend` |
-| 🎨 C | **Landmark concepts** (2–3 hero landmarks) | Blender → `assets/blender/` → `public/models/` |
+| 🎨 B | **Terrain character** (peaks vs. hills) | `bpy` scripts → `assets/blender/scripts/` |
+| 🎨 C | **Landmark concepts** (2–3 hero landmarks) | `bpy` scripts → `assets/blender/scripts/` → `public/models/` |
 | 🎨 D | **Landmark placement** (where in the world) | Blender + `Plans/03 - world-map.md` |
 | 🎨 E | **Atmosphere mood** (fog, sky, time-of-day) | Leva → "Sky" + scene fog |
 | 🎨 F | **Camera framing** (hero shots) | `src/lib/cameraPositions.ts` |
@@ -186,7 +198,9 @@ The project has 11 explicit art-direction decision points. Each maps to a specif
 | File | Purpose |
 |---|---|
 | `Plans/03 - world-map.md` | **World map** — coordinate system, zones, landmark positions, camera shots, packing item locations |
-| `assets/blender/hemsedal-landscape.blend` | **Blender scene** — source of truth for all geometry |
+| `assets/blender/README.md` | **AI Blender pipeline** — operating manual for geometry authoring |
+| `assets/blender/scripts/` | **bpy scripts** — source of truth for all geometry (versioned) |
+| `assets/blender/hemsedal-landscape.blend` | Generated Blender scene — gitignored, do not hand-edit |
 | `websitehemsedal/public/models/hemsedal-landscape.glb` | Optimized glTF export of the Blender scene |
 | `websitehemsedal/src/components/Scene.tsx` | Canvas mount, scene composition, Leva panel |
 | `websitehemsedal/src/components/World.tsx` | Loads the Blender glTF scene via `useGLTF` |
@@ -213,6 +227,15 @@ The project has 11 explicit art-direction decision points. Each maps to a specif
 | 3 — Content & CMS | ⬜ Not started | Packing checklist sections, copy, contact form |
 | 4 — Art Direction & Polish | ⬜ Not started | Postprocessing, loading screen, fonts, audio |
 | 5 — Perf & Launch | ⬜ Not started | Mobile degradation, SEO, analytics, launch |
+
+---
+
+## Working with Jakob
+
+- **Voice-dictated instructions.** Jakob dictates by voice (Voxstral). Expect informal, transcribed phrasing — interpret intent, not literal wording.
+- **Leave nothing to ambiguity or randomness** unless explicitly stated. Make reasonable choices and state them, or ask.
+- **Ask questions BEFORE writing code** whenever requirements are uncertain — never guess and build.
+- **Debrief afterward.** After completing work, walk Jakob through what was done and confirm he understands the scope; he wants to be challenged on it.
 
 ---
 

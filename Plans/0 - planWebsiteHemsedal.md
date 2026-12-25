@@ -3,6 +3,8 @@
 A scroll-driven, 3D-first studio site in the spirit of basement.studio — but with **your own landscape and identity**.
 
 > **Rule of thumb:** borrow the *architecture*, never the *art direction*. Basement's edge is their scene art + shaders + motion choreography. Studying their open-source code is fine; the landscape, palette, typography, and copy must be yours.
+>
+> **Note (2026-12-25):** Geometry is now **AI-authored via `bpy` scripts** (see `assets/blender/README.md`) — the manual sculpting workflow described below is superseded by the script pipeline; the architecture and rationale still apply.
 
 ---
 

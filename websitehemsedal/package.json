@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:scene": "/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 --python ../assets/blender/scripts/build_all.py && npx gltf-transform optimize ../assets/blender/export/hemsedal-landscape.raw.glb public/models/hemsedal-landscape.glb --compress draco --join false --simplify false --flatten false --palette false --instance false --texture-compress false"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,6 +1,6 @@
 # World Map — Hemsedal 3D Landscape
 
-> **This is the single source of truth for all spatial decisions.** Every coordinate, zone boundary, landmark position, and camera angle in the 3D scene is defined here. When you move something in Blender, update this map. When you place something in code, read from this map.
+> **This is the single source of truth for all spatial decisions.** Every coordinate, zone boundary, landmark position, and camera angle in the 3D scene is defined here. When you move something in the `bpy` scripts, update this map. When you place something in code, read from this map.
 
 ---
 
@@ -9,7 +9,7 @@
 | Property | Value |
 |---|---|
 | **Unit** | 1 Blender unit = 1 meter = 1 three.js world unit |
-| **Up axis** | +Y (both Blender and three.js, glTF uses +Y Up) |
+| **Up axis** | +Y in world/three.js/glTF coordinates. Blender is natively Z-up — the glTF exporter converts (world (x, y, z) = Blender (x, −z, y)); always convert via `assets/blender/scripts/lib/coordinates.py` |
 | **Origin (0, 0, 0)** | Center of the valley floor — the gathering area |
 | **Ground level** | Y = 0 at the valley floor |
 | **World extents** | X: −150 to +150, Z: −150 to +150, Y: 0 to +60 |
@@ -254,7 +254,7 @@ Collections in `assets/blender/hemsedal-landscape.blend`:
 
 ```
 📁 Terrain
-   └── terrain_main                  # The sculpted landscape mesh
+   └── terrain_main                  # The generated landscape mesh
 
 📁 Landmarks
    ├── cabin_stabbur                 # [12, 0, -8], rot Y: 30°
@@ -301,8 +301,8 @@ export const WORLD_BOUNDS = {
 
 ## Maintenance Rules
 
-1. **When you move a landmark in Blender**, update its position here AND in `src/lib/worldMap.ts`.
+1. **When you move a landmark** (in the `bpy` scripts), update its position here AND in `src/lib/worldMap.ts`.
 2. **When you add a zone**, update the zone table here AND `worldMap.ts`.
 3. **When you add a camera**, update the camera table here AND `src/lib/cameraPositions.ts`.
-4. **When you change the palette**, update `src/styles/tokens.css` AND repaint vertex colors in Blender.
+4. **When you change the palette**, update `src/styles/tokens.css` AND the vertex colors in the `bpy` scripts (`assets/blender/scripts/`), then re-run the pipeline.
 5. **This map is the source of truth.** If code and this map disagree, the map wins — fix the code.
