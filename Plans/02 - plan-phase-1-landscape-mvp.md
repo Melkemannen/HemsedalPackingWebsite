@@ -2,7 +2,7 @@
 
 **Goal:** A living 3D winter landscape in the browser — terrain, landmarks, and props authored in Blender, with a shader sky, fog, free-fly camera, and color grading.
 **Output:** Your world exists in the browser. Open the site and you're standing in Hemsedal.
-**Branch:** `2-landscape-mvp` (already checked out)
+**Branch:** `8-actual-scenery-and-such` (current as of 2026-12-25; run `git branch --show-current` to confirm)
 **Estimated time:** 3–4 weeks
 **Approach:** Route B — Fully authored in Blender (terrain + landmarks + props in one scene, exported as glTF)
 

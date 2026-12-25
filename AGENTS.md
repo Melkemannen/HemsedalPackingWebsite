@@ -45,6 +45,8 @@ Two goals: (1) learn 3D web development, (2) make sure trip-mates pack properly.
 HemsedalPackingWebsite/
 ├── AGENTS.md                    # This file
 ├── README.md                    # Project vision + art direction decision points
+├── .vibe/
+│   └── skills/                    # Project skills: hemsedal-blender-pipeline, hemsedal-nextjs-app, hemsedal-orchestrator
 ├── assets/
 │   └── blender/
 │       ├── README.md                 # AI Blender pipeline — the operating manual
@@ -253,3 +255,4 @@ The project has 11 explicit art-direction decision points. Each maps to a specif
 10. **The landscape is the brand.** Every visual decision should make the world feel more like Hemsedal, not more generic.
 11. **Phase plans are in `Plans/`.** Read the relevant phase plan before starting work on that phase.
 12. **Commit with the Mistral Vibe trailer** (see Git section above).
+13. **Load the matching project skill** (`.vibe/skills/`) before domain work: `hemsedal-orchestrator` for multi-part tasks, `hemsedal-blender-pipeline` for geometry, `hemsedal-nextjs-app` for the web app.

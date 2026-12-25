@@ -2,7 +2,7 @@
 
 **Goal:** Next.js + TS + CSS + R3F scaffold, lint, deploy pipeline to Vercel on day one.
 **Output:** Empty site live on a URL.
-**Branch:** `1-setup-initial-framework` (already checked out)
+**Branch:** `1-setup-initial-framework` (historical — this phase is complete; run `git branch --show-current` for the current branch)
 **Estimated time:** 0.5 week
 
 ---

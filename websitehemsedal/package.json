@@ -19,7 +19,7 @@
     "lenis": "^1.3.27",
     "leva": "^0.10.1",
     "motion": "^14.6.0",
-    "next": "16.4.3",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "three": "^0.186.1",
@@ -33,9 +33,8 @@
     "@types/three": "^0.186.0",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.3",
     "prettier": "^3.9.10",
-    "typescript": "^5",
-    "vite-plugin-glsl": "^1.6.2"
+    "typescript": "^5"
   }
 }

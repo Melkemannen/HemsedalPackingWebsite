@@ -39,3 +39,7 @@ next-env.d.ts
 *.blend
 *.blend1
 assets/blender/export/
+
+# python — bytecode caches from running bpy scripts
+__pycache__/
+*.pyc

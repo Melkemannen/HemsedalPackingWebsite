@@ -123,3 +123,11 @@ npm run format:check # Prettier --check
 - ❌ Don't move a landmark without updating `Plans/03 - world-map.md` and `src/lib/worldMap.ts`
 - ❌ Don't remove the `<!-- BEGIN:nextjs-agent-rules -->` block above
 - ❌ Don't add `"use client"` to server components unnecessarily
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -13,8 +13,8 @@ This directory contains detailed implementation plans for the Hemsedal Packing W
 5. **Follow the step-by-step plan** — each step lists files to create/modify and verification criteria.
 6. **Check off items** in the phase's final checklist before moving to the next phase.
 7. **Update the world map** whenever you move a landmark, add a zone, or change a camera position.
-6. **Update the root `AGENTS.md`** with the phase's completion status and any handoff notes.
-7. **Update this README** with any new phase plans or changes to the roadmap.
+8. **Update the root `AGENTS.md`** with the phase's completion status and any handoff notes.
+9. **Update this README** with any new phase plans or changes to the roadmap.
 
 ---
 

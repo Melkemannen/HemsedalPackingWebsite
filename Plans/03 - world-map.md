@@ -106,7 +106,7 @@ Each zone is an axis-aligned bounding box in world coordinates `[minX, minZ, max
 | **Bounds** | `[−80, −80, −20, −20]` |
 | **Center** | `[-50, -0.5, -50]` |
 | **Elevation** | Y ≈ −0.5 (slightly below valley floor) |
-| **Description** | A flat, frozen lake bed in the southwest. The ice is a subtle blue-white. A water ripple shader plane sits here at runtime. Surrounded by low hills. |
+| **Description** | A flat, frozen lake bed in the southwest. The ice is a subtle blue-white, currently a flat `lake_ice` mesh from the Blender pipeline. A runtime water ripple shader plane (`Water.tsx`) is planned but not yet built. Surrounded by low hills. |
 | **Palette** | Pale ice blue (mix of `--color-snow` and `--color-sky-hor`) |
 | **Contents** | Flat ice surface, a few pressure ridges (small ice mounds), distant shore trees |
 | **Packing category** | Outdoor & après-ski (thermos, sunscreen, lip balm) |
