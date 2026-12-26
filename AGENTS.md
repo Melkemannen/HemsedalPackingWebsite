@@ -15,8 +15,9 @@ Two goals: (1) learn 3D web development, (2) make sure trip-mates pack properly.
 ## Current State (verified 2026-12-25, branch `8-actual-scenery-and-such`)
 
 - ✅ Next.js app scaffold, sky shader, fog, free-fly camera, `worldMap.ts`, `cameraPositions.ts` — present and in sync with the world map
-- ✅ `assets/blender/README.md` — pipeline doc with all decisions recorded; `npm run build:scene` wired; `terrain.py` (M1) written and building, `landmarks.py`/`props.py` pending (M2/M3)
-- ✅ `hemsedal-landscape.blend` + `public/models/hemsedal-landscape.glb` — generated 2026-12-25 by `npm run build:scene` (M1 terrain + lake ice, ~80k tris, 340 KB optimized)
+- ✅ `assets/blender/README.md` — pipeline doc with all decisions recorded; `npm run build:scene` wired; `terrain.py` (M1) + `landmarks.py` (M2: log cabin + hot chocolate cup) building; cairn/pylon + `props.py` pending (M2/M3)
+- ✅ `hemsedal-landscape.blend` + `public/models/hemsedal-landscape.glb` — regenerated 2026-12-25 by `npm run build:scene` after the **vision-brief terrain revision**: V-shaped valley (narrow floor |x|<14, steep walls), broad north massif reaching ~81 with jagged summits only, snow-first vertex colors (cool blue valley shade, warm alpenglow tint on high snow, pine band below tree line Y≈16), lake moved into the valley floor at (−5,−28) — provisional pending cabin siting. **M2 assets added same day**: classic log cabin at [12, 2.7, −8] with emissive windows (`*_glow` naming → `World.tsx` emissive material, Leva "Window Glow" intensity) + hot chocolate cup with steam wisps on the cabin ledge at [14.45, 3.73, −6.36]. 82,992 tris total, 420 KB optimized. Landmark/camera Y values in the world map re-probed against the new terrain.
+- 🎨 Vision brief filled in (`Plans/04 - vision-brief.md`) + references in `assets/references/`; decided mood: **blend** — alpenglow-warm tops, cool blue valley, warmth reserved for cabin windows ("lo-fi girl in 3D"). Peak scale: feel, not literal (no world rescale).
 - ❌ Color grading shader — planned (Phase 1 plan, step 9), not built
 - ✅ Blender 5.3.1 installed at `/Applications/Blender.app` (verified 2026-12-25)
 
@@ -48,16 +49,18 @@ HemsedalPackingWebsite/
 ├── .vibe/
 │   └── skills/                    # Project skills: hemsedal-blender-pipeline, hemsedal-nextjs-app, hemsedal-orchestrator
 ├── assets/
-│   └── blender/
-│       ├── README.md                 # AI Blender pipeline — the operating manual
-│       ├── scripts/                  # bpy scripts — SOURCE OF TRUTH for geometry (versioned)
-│       └── hemsedal-landscape.blend  # Generated output — gitignored, never hand-edit
+│   ├── blender/
+│   │   ├── README.md                 # AI Blender pipeline — the operating manual
+│   │   ├── scripts/                  # bpy scripts — SOURCE OF TRUTH for geometry (versioned)
+│   │   └── hemsedal-landscape.blend  # Generated output — gitignored, never hand-edit
+│   └── references/               # Visual references for the vision brief (Plans/04)
 ├── Plans/                       # Phase-by-phase implementation plans
 │   ├── README.md                # Plan navigation guide
 │   ├── 0 - planWebsiteHemsedal.md       # Master plan (architecture, stack, roadmap)
 │   ├── 01 - plan-phase-0-setup.md        # Phase 0: scaffold (complete)
 │   ├── 02 - plan-phase-1-landscape-mvp.md # Phase 1: Blender-authored landscape (in progress)
-│   └── 03 - world-map.md        # World map — coordinate system, zones, landmark positions
+│   ├── 03 - world-map.md        # World map — coordinate system, zones, landmark positions
+│   └── 04 - vision-brief.md     # Vision brief — how to brief an agent on the look (fill in + references)
 └── websitehemsedal/             # The Next.js app
     ├── AGENTS.md                # App-level agent rules (Next.js specifics)
     ├── package.json
@@ -93,7 +96,8 @@ HemsedalPackingWebsite/
 - All 3D components are client components (`"use client"`).
 - Shaders live in `src/lib/shaders/*.ts` as exported template strings. Only **sky** shaders exist so far (**grading** is planned, not built) — terrain is a Blender-authored mesh, not a shader.
 - The **bpy scripts** (`assets/blender/scripts/`) are the source of truth for all geometry — they generate the `.blend` headlessly. Export → optimize → load via `useGLTF` in `World.tsx`. Full procedure: `assets/blender/README.md`.
-- Leva `useControls` is used for tunable visual parameters (sky colors, fog, grading). Never hardcode a value that should be tunable.
+- Leva `useControls` is used for tunable visual parameters (sky colors, fog, grading, window glow intensity). Never hardcode a value that should be tunable.
+- **Emissive glow convention:** meshes named `*_glow` in the Blender scripts get an emissive amber material in `World.tsx` (accent read from the `--color-accent` CSS token). Use this for cabin windows, lanterns, etc.
 - The `<Canvas>` is mounted once in `Scene.tsx`, fixed full-screen behind DOM content (`.canvas-container`).
 - DOM content scrolls over the canvas (`.content-layer`).
 - **World map:** `Plans/03 - world-map.md` defines all coordinates, zones, and landmark positions. `src/lib/worldMap.ts` mirrors it in code. Always update both when moving something.
@@ -187,11 +191,17 @@ The project has 11 explicit art-direction decision points. Each maps to a specif
 | `--color-snow` | `#e8edf2` | Snow caps, highlights |
 | `--color-rock` | `#3a4250` | Exposed rock, steep faces |
 | `--color-grass` | `#2d4a3e` | Alpine ground |
+| `--color-pine` | `#1e332a` | Pine forest band, below the tree line |
 | `--color-valley` | `#1a2028` | Low areas, valleys |
 | `--color-fog` | `#2a3542` | Atmospheric fog |
 | `--color-sky-top` | `#1c2836` | Sky zenith |
 | `--color-sky-hor` | `#4a6076` | Sky horizon |
 | `--color-accent` | `#e8a54b` | Warm amber — cabin lights, UI |
+| `--color-wood` | `#4a3428` | Dark log cabin walls, roof fascia, ledge |
+| `--color-ceramic` | `#b08d6a` | Hot chocolate cup — brown-beige ceramic |
+| `--color-cocoa` | `#683b39` | Hot chocolate surface |
+
+Derived mixes (in `assets/blender/scripts/lib/palette.py`, same pattern as lake ice — not separate tokens): `ALPENGLOW` = snow × accent 0.22 (warm tint on high snow), `SNOW_SHADE` = snow × sky-hor 0.45 (cool blue tint on low valley snow), `ICE` = snow × sky-hor 0.5 (lake ice), `STEAM` = snow × sky-hor 0.12 (cup steam), `CERAMIC_WEAR` = ceramic × snow 0.35 (worn cup rim), `STONE` = rock × snow 0.25 (chimney/foundation).
 
 ---
 
@@ -203,9 +213,11 @@ The project has 11 explicit art-direction decision points. Each maps to a specif
 | `assets/blender/README.md` | **AI Blender pipeline** — operating manual for geometry authoring |
 | `assets/blender/scripts/` | **bpy scripts** — source of truth for all geometry (versioned) |
 | `assets/blender/hemsedal-landscape.blend` | Generated Blender scene — gitignored, do not hand-edit |
+| `assets/blender/scripts/terrain.py` | Stage: terrain heightfield + lake ice (M1) |
+| `assets/blender/scripts/landmarks.py` | Stage: log cabin + hot chocolate cup (M2, partial — cairn/pylon pending) |
 | `websitehemsedal/public/models/hemsedal-landscape.glb` | Optimized glTF export of the Blender scene |
 | `websitehemsedal/src/components/Scene.tsx` | Canvas mount, scene composition, Leva panel |
-| `websitehemsedal/src/components/World.tsx` | Loads the Blender glTF scene via `useGLTF` |
+| `websitehemsedal/src/components/World.tsx` | Loads the Blender glTF scene via `useGLTF`; emissive material for `*_glow` meshes (window glow) + Leva "Window Glow" intensity |
 | `websitehemsedal/src/components/Sky.tsx` | Gradient sky dome + sun glow shader |
 | `websitehemsedal/src/components/FreeFlyCamera.tsx` | Dev-only fly camera (WASD + mouse look) |
 | `websitehemsedal/src/lib/shaders/sky.vert.ts` | GLSL: sky dome vertex |

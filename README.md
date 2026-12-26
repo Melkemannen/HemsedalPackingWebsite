@@ -11,6 +11,47 @@ It is heavily inspired by basement.studios, make sure to check them out for how 
 
 ---
 
+## Running the Project
+
+### Prerequisites
+
+- **Node.js >= 20.9** (Next.js 16 requirement; developed on v24) and npm
+- **Blender 5.3.1** at `/Applications/Blender.app` — only needed to *regenerate* the 3D scene, not to run the site. Free, from [blender.org/download](https://www.blender.org/download/). It is not on PATH; the npm script uses the full path.
+
+### Quickstart
+
+```bash
+cd websitehemsedal
+npm install
+npm run dev        # → http://localhost:3000
+```
+
+The optimized 3D landscape (`.glb`) is committed, so the site runs without Blender.
+
+### Commands (from `websitehemsedal/`)
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server at `localhost:3000` |
+| `npm run build` | Production build + type check |
+| `npm run lint` | ESLint |
+| `npm run format` | Prettier write — run before committing |
+| `npm run build:scene` | Regenerate the 3D landscape: headless Blender → raw `.glb` → Draco-optimized into `public/models/` (requires Blender) |
+
+### Exploring the scene (dev)
+
+- **Leva panel** (top-right): live tuning of sky colors, fog, and grading
+- **Free-fly camera**: click the viewport to lock the pointer, then `W` `A` `S` `D` to move, `Space` to ascend, `Shift` to descend, `Esc` to release
+
+### Docs map
+
+- [`AGENTS.md`](AGENTS.md) — project conventions, rules for agents, verified current state
+- [`Plans/`](Plans/) — phase-by-phase plans + the world map (all 3D coordinates)
+- [`assets/blender/README.md`](assets/blender/README.md) — the AI Blender pipeline manual
+- [`.vibe/skills/`](.vibe/skills/) — project skills for coding agents
+
+---
+
 ## Where to Apply Your Artistic Flair
 
 The code is the canvas — you are the painter. These are the moments where you stop engineering and start art-directing. Each one maps to a specific step in the phase plans.

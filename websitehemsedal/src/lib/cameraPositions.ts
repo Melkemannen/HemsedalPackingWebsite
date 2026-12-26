@@ -12,9 +12,9 @@ export interface CameraShot {
 export const CAMERA_HERO_SHOTS: CameraShot[] = [
   {
     id: "overview",
-    position: [0, 30, 80],
+    position: [0, 50, 80],
     rotation: [-0.35, 0, 0],
-    label: "Valley Overview — wide establishing shot",
+    label: "Valley Overview — wide establishing shot from the north massif",
   },
   {
     id: "cabin",
@@ -24,19 +24,20 @@ export const CAMERA_HERO_SHOTS: CameraShot[] = [
   },
   {
     id: "ridge",
-    position: [35, 14, -25],
+    position: [35, 16, -25],
     rotation: [-0.4, 2.5, 0],
     label: "Ridge Overlook — from east slope looking back across the valley",
   },
   {
     id: "lake",
-    position: [-50, 3, -30],
+    position: [-5, 4, -42],
     rotation: [-0.05, 3.14, 0],
-    label: "Frozen Lake — low across the ice toward the valley",
+    label:
+      "Frozen Lake — low across the ice from the south shore toward the valley",
   },
   {
     id: "forest",
-    position: [-60, 6, -10],
+    position: [-40, 12.5, -10],
     rotation: [-0.05, 0.3, 0],
     label: "Forest Trail — among the pines looking toward the valley",
   },

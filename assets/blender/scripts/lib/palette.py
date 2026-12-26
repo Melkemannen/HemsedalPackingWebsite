@@ -25,11 +25,15 @@ PALETTE = {
     "snow": "#e8edf2",
     "rock": "#3a4250",
     "grass": "#2d4a3e",
+    "pine": "#1e332a",
     "valley": "#1a2028",
     "fog": "#2a3542",
     "sky_top": "#1c2836",
     "sky_hor": "#4a6076",
     "accent": "#e8a54b",
+    "wood": "#4a3428",
+    "ceramic": "#b08d6a",
+    "cocoa": "#683b39",
 }
 
 
@@ -46,3 +50,17 @@ def mix(a: tuple, b: tuple, t: float) -> tuple:
 
 # Frozen lake ice — world map: "pale ice blue (mix of snow and sky-hor)".
 ICE = mix(color("snow"), color("sky_hor"), 0.5)
+
+# Derived terrain tints (vision brief 2026-12-25, mood: "blend" — warm tops,
+# cool blue valley). Mixes of core tokens, same pattern as ICE above.
+# Warm alpenglow tint for high snow — snow warmed by the low sun.
+ALPENGLOW = mix(color("snow"), color("accent"), 0.22)
+# Cool blue shade for low, flat valley snow — shadowed snow in the valley.
+SNOW_SHADE = mix(color("snow"), color("sky_hor"), 0.45)
+
+# Steam wisps above the hot chocolate — near-white with a faint cool tint.
+STEAM = mix(color("snow"), color("sky_hor"), 0.12)
+# Worn ceramic rim — glaze rubbed lighter toward the snow color.
+CERAMIC_WEAR = mix(color("ceramic"), color("snow"), 0.35)
+# Stone lightened for the chimney/foundation — weathered grey.
+STONE = mix(color("rock"), color("snow"), 0.25)

@@ -26,6 +26,7 @@ This directory contains detailed implementation plans for the Hemsedal Packing W
 | `01 - plan-phase-0-setup.md` | 0 — Setup | ✅ Complete | Next.js + TS + R3F scaffold, deps, Prettier, design tokens, Vercel deploy |
 | `02 - plan-phase-1-landscape-mvp.md` | 1 — Landscape MVP | 🔄 In progress | Blender-authored terrain + landmarks, glTF pipeline, sky shader, fog, free-fly camera, color grading |
 | `03 - world-map.md` | Reference | 📍 Living doc | World coordinate system, zones, landmark positions, camera shots, packing item locations — **the source of truth for all spatial decisions** |
+| `04 - vision-brief.md` | Reference | 📝 Fill in | How to brief an agent on the visual vision — references to gather, terrain/mood descriptions, fill-in template, feedback loop |
 
 ---
 

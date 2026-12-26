@@ -9,8 +9,14 @@
   --color-snow: #e8edf2; /* Snow caps, highlights */
   --color-rock: #3a4250; /* Exposed rock, steep faces */
   --color-grass: #2d4a3e; /* Alpine ground (muted green) */
+  --color-pine: #1e332a; /* Pine forest band, below the tree line */
   --color-valley: #1a2028; /* Low areas, shadowed valleys */
   --color-fog: #2a3542; /* Atmospheric fog */
+
+  /* Asset palette (cabin + hot chocolate, M2) */
+  --color-wood: #4a3428; /* Dark log cabin walls, roof fascia, ledge */
+  --color-ceramic: #b08d6a; /* Hot chocolate cup — brown-beige ceramic */
+  --color-cocoa: #683b39; /* Hot chocolate surface */
 
   /* Sky palette */
   --color-sky-top: #1c2836; /* Sky zenith */
